@@ -26,58 +26,52 @@ const orderSchema = mongoose.Schema(
       postalCode: { type: String, required: true },
       country: { type: String, required: true },
     },
-    paymentMethod: {
-      type: String,
-      required: true,
-    },
+    paymentMethod: { type: String, required: true },
     paymentResult: {
       id: { type: String },
       status: { type: String },
       update_time: { type: String },
       email_address: { type: String },
     },
-    itemsPrice: {
-      type: Number,
-      required: true,
-      default: 0.0,
-    },
-    taxPrice: {
-      type: Number,
-      required: true,
-      default: 0.0,
-    },
-    shippingPrice: {
-      type: Number,
-      required: true,
-      default: 0.0,
-    },
-    totalPrice: {
-      type: Number,
-      required: true,
-      default: 0.0,
-    },
-    isPaid: {
-      type: Boolean,
-      required: true,
-      default: false,
-    },
-    paidAt: {
-      type: Date,
-    },
-    isDelivered: {
-      type: Boolean,
-      required: true,
-      default: false,
-    },
-    deliveredAt: {
-      type: Date,
-    },
+    itemsPrice: { type: Number, required: true, default: 0.0 },
+    taxPrice: { type: Number, required: true, default: 0.0 },
+    shippingPrice: { type: Number, required: true, default: 0.0 },
+    totalPrice: { type: Number, required: true, default: 0.0 },
+
+    // ── Payment ──
+    isPaid: { type: Boolean, required: true, default: false },
+    paidAt: { type: Date },
+
+    // ── Fulfilment pipeline ──
+    isConfirmed: { type: Boolean, default: false },
+    confirmedAt: { type: Date },
+
+    isShipped: { type: Boolean, default: false },
+    shippedAt: { type: Date },
+
+    isOutForDelivery: { type: Boolean, default: false },
+    outForDeliveryAt: { type: Date },
+
+    isDelivered: { type: Boolean, required: true, default: false },
+    deliveredAt: { type: Date },
+
+    // ── Tracking ──
+    trackingNumber: { type: String },
+    carrier: { type: String, default: 'ProShop Express' },
+    estimatedDelivery: { type: Date },
+
+    // ── Status history log ──
+    statusHistory: [
+      {
+        status: { type: String, required: true },
+        message: { type: String },
+        timestamp: { type: Date, default: Date.now },
+        location: { type: String },
+      },
+    ],
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true }
 );
 
 const Order = mongoose.model('Order', orderSchema);
-
 export default Order;

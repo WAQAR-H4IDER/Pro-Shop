@@ -25,6 +25,7 @@ import OrderScreen from './screens/OrderScreen';
 import ProfileScreen from './screens/ProfileScreen';
 import WishlistScreen from './screens/WishlistScreen';
 import CompareScreen from './screens/CompareScreen';
+import OrderTrackingScreen from './screens/OrderTrackingScreen';
 import FeedbackScreen from './screens/FeedbackScreen';
 import AdminLoginScreen from './screens/AdminLoginScreen';
 import OrderListScreen from './screens/admin/OrderListScreen';
@@ -67,6 +68,7 @@ const router = createBrowserRouter(
         <Route path='/payment' element={<PaymentScreen />} />
         <Route path='/placeorder' element={<PlaceOrderScreen />} />
         <Route path='/order/:id' element={<OrderScreen />} />
+        <Route path='/order/:id/track' element={<OrderTrackingScreen />} />
         <Route path='/profile' element={<ProfileScreen />} />
       </Route>
 
