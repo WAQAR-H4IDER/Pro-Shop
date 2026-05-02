@@ -1,21 +1,31 @@
-import { Container, Row, Col } from 'react-bootstrap';
+import { useState } from 'react';
+import { Container, Row, Col, Form, Button, InputGroup } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import {
-  FaFacebook,
-  FaTwitter,
-  FaInstagram,
-  FaYoutube,
-  FaShieldAlt,
-  FaTruck,
-  FaHeadset,
-  FaStore,
+  FaFacebook, FaTwitter, FaInstagram, FaYoutube,
+  FaShieldAlt, FaTruck, FaHeadset, FaStore, FaEnvelope,
 } from 'react-icons/fa';
+import { toast } from 'react-toastify';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const subscribeHandler = (e) => {
+    e.preventDefault();
+    if (!email || !email.includes('@')) {
+      toast.error('Please enter a valid email address');
+      return;
+    }
+    setSubscribed(true);
+    setEmail('');
+    toast.success('You\'re subscribed! 🎉 Check your inbox for your 10% discount code.');
+  };
 
   return (
     <footer className='site-footer' role='contentinfo'>
+      {/* Trust bar */}
       <div className='footer-features'>
         <Container>
           <Row className='g-3'>
@@ -39,6 +49,46 @@ const Footer = () => {
         </Container>
       </div>
 
+      {/* Newsletter */}
+      <div className='footer-newsletter'>
+        <Container>
+          <Row className='align-items-center g-3'>
+            <Col md={6}>
+              <h4 className='newsletter-title'>
+                <FaEnvelope className='me-2' />
+                Get 10% Off Your First Order
+              </h4>
+              <p className='newsletter-sub mb-0'>
+                Subscribe to our newsletter for exclusive deals and new arrivals.
+              </p>
+            </Col>
+            <Col md={6}>
+              {subscribed ? (
+                <div className='newsletter-success'>
+                  ✅ You're subscribed! Your discount code is <strong>WELCOME10</strong>
+                </div>
+              ) : (
+                <Form onSubmit={subscribeHandler}>
+                  <InputGroup className='newsletter-input-group'>
+                    <Form.Control
+                      type='email'
+                      placeholder='Enter your email address'
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      aria-label='Email for newsletter'
+                    />
+                    <Button type='submit' variant='warning' className='fw-bold'>
+                      Subscribe
+                    </Button>
+                  </InputGroup>
+                </Form>
+              )}
+            </Col>
+          </Row>
+        </Container>
+      </div>
+
+      {/* Main footer */}
       <div className='footer-main'>
         <Container>
           <Row className='g-4'>
@@ -49,18 +99,10 @@ const Footer = () => {
                 accessories. Quality products, unbeatable prices.
               </p>
               <div className='footer-social'>
-                <a href='https://facebook.com' target='_blank' rel='noreferrer' aria-label='Facebook'>
-                  <FaFacebook />
-                </a>
-                <a href='https://twitter.com' target='_blank' rel='noreferrer' aria-label='Twitter'>
-                  <FaTwitter />
-                </a>
-                <a href='https://instagram.com' target='_blank' rel='noreferrer' aria-label='Instagram'>
-                  <FaInstagram />
-                </a>
-                <a href='https://youtube.com' target='_blank' rel='noreferrer' aria-label='YouTube'>
-                  <FaYoutube />
-                </a>
+                <a href='https://facebook.com' target='_blank' rel='noreferrer' aria-label='Facebook'><FaFacebook /></a>
+                <a href='https://twitter.com' target='_blank' rel='noreferrer' aria-label='Twitter'><FaTwitter /></a>
+                <a href='https://instagram.com' target='_blank' rel='noreferrer' aria-label='Instagram'><FaInstagram /></a>
+                <a href='https://youtube.com' target='_blank' rel='noreferrer' aria-label='YouTube'><FaYoutube /></a>
               </div>
             </Col>
 
@@ -68,9 +110,11 @@ const Footer = () => {
               <h6 className='footer-heading'>Shop</h6>
               <ul className='footer-links'>
                 <li><Link to='/'>All Products</Link></li>
-                <li><Link to='/search?category=Electronics'>Electronics</Link></li>
-                <li><Link to='/search?category=Accessories'>Accessories</Link></li>
-                <li><Link to='/search?category=Computers'>Computers</Link></li>
+                <li><Link to='/?category=Electronics'>Electronics</Link></li>
+                <li><Link to='/?category=Computers'>Computers</Link></li>
+                <li><Link to='/?category=Gaming'>Gaming</Link></li>
+                <li><Link to='/?category=Accessories'>Accessories</Link></li>
+                <li><Link to='/?category=Cameras'>Cameras</Link></li>
               </ul>
             </Col>
 
@@ -80,7 +124,9 @@ const Footer = () => {
                 <li><Link to='/login'>Sign In</Link></li>
                 <li><Link to='/register'>Register</Link></li>
                 <li><Link to='/profile'>My Profile</Link></li>
-                <li><Link to='/cart'>My Cart</Link></li>
+                <li><Link to='/wishlist'>My Wishlist ❤️</Link></li>
+                <li><Link to='/cart'>My Cart 🛒</Link></li>
+                <li><Link to='/compare'>Compare 🔍</Link></li>
               </ul>
             </Col>
 
@@ -91,6 +137,7 @@ const Footer = () => {
                 <li><Link to='/feedback'>Returns</Link></li>
                 <li><Link to='/feedback'>FAQs</Link></li>
                 <li><Link to='/feedback'>Shipping Info</Link></li>
+                <li><Link to='/feedback'>Track Order</Link></li>
               </ul>
             </Col>
 
@@ -100,6 +147,7 @@ const Footer = () => {
                 <li><Link to='/'>About Us</Link></li>
                 <li><Link to='/'>Careers</Link></li>
                 <li><Link to='/'>Privacy Policy</Link></li>
+                <li><Link to='/'>Terms of Service</Link></li>
                 <li><Link to='/admin/login' className='footer-admin-link'>Admin Login</Link></li>
               </ul>
             </Col>
@@ -107,6 +155,7 @@ const Footer = () => {
         </Container>
       </div>
 
+      {/* Bottom bar */}
       <div className='footer-bottom'>
         <Container>
           <Row className='align-items-center'>
@@ -117,7 +166,7 @@ const Footer = () => {
             </Col>
             <Col md={6} className='text-center text-md-end'>
               <span className='footer-payment-icons'>
-                💳 Visa &nbsp; 💳 Mastercard &nbsp; 🅿️ PayPal
+                💳 Visa &nbsp;💳 Mastercard &nbsp;🅿️ PayPal &nbsp;🍎 Apple Pay
               </span>
             </Col>
           </Row>
