@@ -31,9 +31,7 @@ export const userApiSlice = apiSlice.injectEndpoints({
       }),
     }),
     getUsers: builder.query({
-      query: () => ({
-        url: USERS_URL,
-      }),
+      query: () => ({ url: USERS_URL }),
       providesTags: ['User'],
       keepUnusedDataFor: 5,
     }),
@@ -44,9 +42,7 @@ export const userApiSlice = apiSlice.injectEndpoints({
       }),
     }),
     getUserDetails: builder.query({
-      query: (id) => ({
-        url: `${USERS_URL}/${id}`,
-      }),
+      query: (id) => ({ url: `${USERS_URL}/${id}` }),
       keepUnusedDataFor: 5,
     }),
     updateUser: builder.mutation({
@@ -56,6 +52,33 @@ export const userApiSlice = apiSlice.injectEndpoints({
         body: data,
       }),
       invalidatesTags: ['User'],
+    }),
+    // Wishlist endpoints
+    getWishlist: builder.query({
+      query: () => `${USERS_URL}/wishlist`,
+      providesTags: ['Wishlist'],
+      keepUnusedDataFor: 5,
+    }),
+    addToWishlist: builder.mutation({
+      query: (productId) => ({
+        url: `${USERS_URL}/wishlist/${productId}`,
+        method: 'POST',
+      }),
+      invalidatesTags: ['Wishlist'],
+    }),
+    removeFromWishlist: builder.mutation({
+      query: (productId) => ({
+        url: `${USERS_URL}/wishlist/${productId}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Wishlist'],
+    }),
+    clearWishlist: builder.mutation({
+      query: () => ({
+        url: `${USERS_URL}/wishlist`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Wishlist'],
     }),
   }),
 });
@@ -69,4 +92,8 @@ export const {
   useDeleteUserMutation,
   useUpdateUserMutation,
   useGetUserDetailsQuery,
+  useGetWishlistQuery,
+  useAddToWishlistMutation,
+  useRemoveFromWishlistMutation,
+  useClearWishlistMutation,
 } = userApiSlice;
