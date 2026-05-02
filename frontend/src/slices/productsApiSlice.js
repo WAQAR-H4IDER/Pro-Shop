@@ -1,12 +1,12 @@
-import { PRODUCTS_URL } from '../constants';
+import { PRODUCTS_URL, UPLOAD_URL } from '../constants';
 import { apiSlice } from './apiSlice';
 
 export const productsApiSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getProducts: builder.query({
-      query: ({ keyword, pageNumber }) => ({
+      query: ({ keyword, pageNumber, category } = {}) => ({
         url: PRODUCTS_URL,
-        params: { keyword, pageNumber },
+        params: { keyword, pageNumber, category },
       }),
       keepUnusedDataFor: 5,
       providesTags: ['Products'],
@@ -16,6 +16,10 @@ export const productsApiSlice = apiSlice.injectEndpoints({
         url: `${PRODUCTS_URL}/${productId}`,
       }),
       keepUnusedDataFor: 5,
+    }),
+    getProductCategories: builder.query({
+      query: () => `${PRODUCTS_URL}/categories`,
+      keepUnusedDataFor: 30,
     }),
     createProduct: builder.mutation({
       query: () => ({
@@ -34,7 +38,7 @@ export const productsApiSlice = apiSlice.injectEndpoints({
     }),
     uploadProductImage: builder.mutation({
       query: (data) => ({
-        url: `/api/upload`,
+        url: UPLOAD_URL,
         method: 'POST',
         body: data,
       }),
@@ -64,6 +68,7 @@ export const productsApiSlice = apiSlice.injectEndpoints({
 export const {
   useGetProductsQuery,
   useGetProductDetailsQuery,
+  useGetProductCategoriesQuery,
   useCreateProductMutation,
   useUpdateProductMutation,
   useUploadProductImageMutation,
