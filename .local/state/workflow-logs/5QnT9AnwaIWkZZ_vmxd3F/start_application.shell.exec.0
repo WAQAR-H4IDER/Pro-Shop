@@ -1,0 +1,9 @@
+[0m[1][0m 
+[0m[1][0m > frontend@0.1.0 start
+[0m[1][0m > react-scripts start
+[0m[1][0m 
+[0m[1][0m sh: line 1: /home/runner/workspace/frontend/node_modules/.bin/react-scripts: Permission denied
+[0m[1][0m [0mPORT=5000 npm start --prefix frontend exited with code 126[0m
+[0m[0][0m Server running in development mode on port 5001
+[0m[0][0m Error: connect ECONNREFUSED 127.0.0.1:27017
+[0m[0][0m [0mPORT=5001 node backend/server.js exited with code 1[0m

@@ -193,10 +193,17 @@ const HomeScreen = () => {
                   <Link to='/'>Browse all products</Link>
                 </Message>
               ) : (
-                <Row>
-                  {data.products.map((product) => (
-                    <Col key={product._id} xs={12} sm={6} lg={4} xl={3}>
-                      <Product product={product} />
+                <Row className='g-4'>
+                      {data.products.map((product) => (
+                    <Col
+                      key={product._id}
+                      xs={12}
+                      sm={6}
+                      lg={4}
+                      xl={3}
+                      className='d-flex'
+                      >
+                    <Product product={product} />
                     </Col>
                   ))}
                 </Row>
