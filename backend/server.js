@@ -16,7 +16,7 @@ import Product from './models/productModel.js';
 import { protect, admin } from './middleware/authMiddleware.js';
 
 const port = process.env.PORT || 5000;
-
+console.log('MONGO_URI:', process.env.MONGO_URI);
 connectDB();
 
 const app = express();
